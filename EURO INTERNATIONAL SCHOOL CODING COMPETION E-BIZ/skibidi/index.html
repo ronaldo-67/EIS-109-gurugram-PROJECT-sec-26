@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NITROGEN</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'lato': ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-lato p-0 m-0 overflow-x-hidden">
+
+    <!-- =========================
+         NAVIGATION BAR
+    ========================== -->
+
+    <nav class="fixed top-0 left-0 w-full z-[1000] bg-black text-white px-4 md:px-12 py-3 md:py-5">
+        <div class="flex items-center justify-between flex-wrap md:flex-nowrap gap-3 md:gap-0">
+            
+            <!-- Logo -->
+            <div class="navItem">
+                <img src="./img/html-5.png" width="70" height="70" alt="Nitrogen Logo" class="w-[70px] h-[70px]">
+            </div>
+
+            <!-- Menu Items -->
+            <div class="flex items-center justify-center flex-wrap gap-2 md:gap-0 order-3 md:order-2 w-full md:w-auto mt-3 md:mt-0">
+                <a href="#CPU" class="no-underline">
+                    <h3 class="mr-2 md:mr-12 cursor-pointer text-gray-300 font-normal hover:text-white transition-colors text-xs md:text-base">CPU</h3>
+                </a>
+                <a href="#GPU" class="no-underline">
+                    <h3 class="mr-2 md:mr-12 cursor-pointer text-gray-300 font-normal hover:text-white transition-colors text-xs md:text-base">GPU</h3>
+                </a>
+                <a href="#RAM" class="no-underline">
+                    <h3 class="mr-2 md:mr-12 cursor-pointer text-gray-300 font-normal hover:text-white transition-colors text-xs md:text-base">RAM</h3>
+                </a>
+                <a href="#MOTHERBOARD" class="no-underline">
+                    <h3 class="mr-2 md:mr-12 cursor-pointer text-gray-300 font-normal hover:text-white transition-colors text-xs md:text-base">MOTHERBOARD</h3>
+                </a>
+                <a href="#PSU" class="no-underline">
+                    <h3 class="cursor-pointer text-gray-300 font-normal hover:text-white transition-colors text-xs md:text-base">POWERSUPPLY</h3>
+                </a>
+            </div>
+
+            <!-- Cart Link -->
+            <a href="#" id="cartLink" class="no-underline order-2 md:order-3">
+                <span class="text-base md:text-xl border-b-2 border-red-600 cursor-pointer text-white">
+                    Cart (<span id="cartCount">0</span>)
+                </span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- =========================
+         PRODUCT SLIDER
+    ========================== -->
+
+    <div class="relative mt-[88px] overflow-hidden bg-cover bg-center" 
+         style="background-image: url('https://media.istockphoto.com/id/1410005276/vector/gradient-white-abstract-design-background.jpg?s=612x612&w=0&k=20&c=bgWTef7Pez389HaM0c0iMnWhT4_70wApJaHQBoLIwMA=');">
+
+        <!-- Previous Button -->
+        <button class="absolute top-1/2 -translate-y-1/2 left-[15px] bg-black text-white border-none rounded px-[18px] py-[15px] text-[25px] cursor-pointer z-10 transition-all duration-300 hover:bg-red-600 prev" type="button">
+            &#10094;
+        </button>
+
+        <div class="flex w-[500vw] transition-transform duration-700 ease-in-out sliderWrapper">
+
+            <!-- CPU -->
+            <div class="w-screen h-[650px] flex-shrink-0 relative flex items-center justify-center sliderItem">
+                <img src="img/CPU.png" class="absolute w-[450px] h-[450px] object-contain left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[1] productImage" alt="AMD Ryzen CPU">
+                <div class="absolute w-[430px] h-[430px] rounded-full bg-black/5 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-0 sliderbg"></div>
+                
+                <h1 class="absolute top-[65px] left-[6%] w-[42%] max-w-[550px] text-[34px] leading-[1.35] font-black text-black z-[3] sliderTitle">
+                    AMD Ryzen 9 9950X3D <br>
+                    NO HASSLE JUST <br>
+                    PERFORMANCE
+                </h1>
+                
+                <h2 class="absolute top-[300px] left-[6%] text-[32px] font-black text-black z-[3] sliderPrice" id="CPU">
+                    $165
+                </h2>
+                
+                <button class="absolute top-[65%] right-[8%] w-max px-6 py-3.5 text-xl font-black text-white bg-black border border-gray-500 rounded z-[5] cursor-pointer transition-all duration-300 hover:bg-white hover:text-black buyButton" 
+                        type="button" 
+                        data-name="AMD Ryzen 9 9950X3D" 
+                        data-price="165">
+                    Add to Cart
+                </button>
+            </div>
+
+            <!-- GPU -->
+            <div class="w-screen h-[650px] flex-shrink-0 relative flex items-center justify-center sliderItem">
+                <img src="img/gpu.png.png" class="absolute w-[450px] h-[450px] object-contain left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[1] productImage" alt="AMD Radeon GPU">
+                <div class="absolute w-[430px] h-[430px] rounded-full bg-black/5 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-0 sliderbg"></div>
+                
+                <h1 class="absolute top-[65px] left-[6%] w-[42%] max-w-[550px] text-[34px] leading-[1.35] font-black text-black z-[3] sliderTitle">
+                    AMD Radeon RX 9070 XT <br>
+                    SILENT PERFORMANCE
+                </h1>
+                
+                <h2 class="absolute top-[300px] left-[6%] text-[32px] font-black text-black z-[3] sliderPrice" id="GPU">
+                    $599
+                </h2>
+                
+                <button class="absolute top-[65%] right-[8%] w-max px-6 py-3.5 text-xl font-black text-white bg-black border border-gray-500 rounded z-[5] cursor-pointer transition-all duration-300 hover:bg-white hover:text-black buyButton" 
+                        type="button" 
+                        data-name="AMD Radeon RX 9070 XT" 
+                        data-price="599">
+                    Add to Cart
+                </button>
+            </div>
+
+            <!-- RAM -->
+            <div class="w-screen h-[650px] flex-shrink-0 relative flex items-center justify-center sliderItem">
+                <img src="img/ram.png" class="absolute w-[450px] h-[450px] object-contain left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[1] productImage" alt="Corsair RAM">
+                <div class="absolute w-[430px] h-[430px] rounded-full bg-black/5 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-0 sliderbg"></div>
+                
+                <h1 class="absolute top-[65px] left-[6%] w-[42%] max-w-[550px] text-[34px] leading-[1.35] font-black text-black z-[3] sliderTitle">
+                    Corsair Vengeance RGB DDR5-6000 16GB <br>
+                    DUAL STICKS
+                </h1>
+                
+                <h2 class="absolute top-[300px] left-[6%] text-[32px] font-black text-black z-[3] sliderPrice" id="RAM">
+                    $199
+                </h2>
+                
+                <button class="absolute top-[65%] right-[8%] w-max px-6 py-3.5 text-xl font-black text-white bg-black border border-gray-500 rounded z-[5] cursor-pointer transition-all duration-300 hover:bg-white hover:text-black buyButton" 
+                        type="button" 
+                        data-name="Corsair Vengeance RAM" 
+                        data-price="199">
+                    Add to Cart
+                </button>
+            </div>
+
+            <!-- MOTHERBOARD -->
+            <div class="w-screen h-[650px] flex-shrink-0 relative flex items-center justify-center sliderItem">
+                <img src="img/hero.png" class="absolute w-[450px] h-[450px] object-contain left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[1] productImage" alt="ASUS TUF Motherboard">
+                <div class="absolute w-[430px] h-[430px] rounded-full bg-black/5 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-0 sliderbg"></div>
+                
+                <h1 class="absolute top-[65px] left-[6%] w-[42%] max-w-[550px] text-[34px] leading-[1.35] font-black text-black z-[3] sliderTitle">
+                    ASUS TUF GAMING X870-PLUS WIFI <br>
+                    More power, faster speeds, <br>
+                    zero bottlenecks. <br>
+                    Upgrade your core today.
+                </h1>
+                
+                <h2 class="absolute top-[300px] left-[6%] text-[32px] font-black text-black z-[3] sliderPrice" id="MOTHERBOARD">
+                    $270
+                </h2>
+                
+                <button class="absolute top-[65%] right-[8%] w-max px-6 py-3.5 text-xl font-black text-white bg-black border border-gray-500 rounded z-[5] cursor-pointer transition-all duration-300 hover:bg-white hover:text-black buyButton" 
+                        type="button" 
+                        data-name="ASUS TUF X870 PLUS" 
+                        data-price="270">
+                    Add to Cart
+                </button>
+            </div>
+
+            <!-- POWER SUPPLY -->
+            <div class="w-screen h-[650px] flex-shrink-0 relative flex items-center justify-center sliderItem">
+                <img src="img/1753702058316-MSI-MAG-A750GL-PCIE-5.1-ATX-3.1-750-Watt-80-Plus-Gold-Fully-Modular.png" class="absolute w-[450px] h-[450px] object-contain left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[1] productImage" alt="MSI Power Supply">
+                <div class="absolute w-[430px] h-[430px] rounded-full bg-black/5 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-0 sliderbg"></div>
+                
+                <h1 class="absolute top-[65px] left-[6%] w-[42%] max-w-[550px] text-[34px] leading-[1.35] font-black text-black z-[3] sliderTitle">
+                    MSI MAG A750GL PCIE5 POWER SUPPLY <br>
+                    Built for Peak Performance. <br>
+                    Engineered for Silence.
+                </h1>
+                
+                <h2 class="absolute top-[300px] left-[6%] text-[32px] font-black text-black z-[3] sliderPrice" id="PSU">
+                    $90
+                </h2>
+                
+                <button class="absolute top-[65%] right-[8%] w-max px-6 py-3.5 text-xl font-black text-white bg-black border border-gray-500 rounded z-[5] cursor-pointer transition-all duration-300 hover:bg-white hover:text-black buyButton" 
+                        type="button" 
+                        data-name="MSI MAG A750GL PSU" 
+                        data-price="90">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+
+        <!-- Next Button -->
+        <button class="absolute top-1/2 -translate-y-1/2 right-[15px] bg-black text-white border-none rounded px-[18px] py-[15px] text-[25px] cursor-pointer z-10 transition-all duration-300 hover:bg-red-600 next" type="button">
+            &#10095;
+        </button>
+
+        <!-- Slider Dots -->
+        <div class="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-3 z-10 sliderDots"></div>
+    </div>
+
+    <!-- =========================
+         SHOPPING CART WINDOW
+    ========================== -->
+    <!-- CART WINDOW OVERLAY -->
+<div id="cartWindow" class="fixed top-0 right-0 w-full md:w-96 h-full bg-black/90 z-[1001] hidden flex-col p-6 text-white overflow-y-auto">
+    
+    <!-- Close Button -->
+    <div class="flex justify-between items-center mb-6">
+        <button id="closeCart" class="text-gray-400 hover:text-white text-2xl leading-none">&times;</button>
+        <h2 class="text-xl font-bold">Your Shopping Cart</h2>
+        <div class="w-6"></div> <!-- spacer for balance -->
+    </div>
+    
+    <!-- Cart Items Container -->
+    <div id="cartItems" class="flex-1 overflow-y-auto mb-6">
+        <!-- Items injected here by JS -->
+    </div>
+    
+    <!-- Cart Footer - Fixed at bottom -->
+    <div class="border-t border-gray-600 pt-4 mt-auto">
+        <div class="flex justify-between items-center mb-4">
+            <span class="text-lg">Total:</span>
+            <span class="text-xl font-black text-red-500">$<span id="cartTotal">0.00</span></span>
+        </div>
+        
+        <button id="buyNow" class="w-full bg-white text-black font-black text-lg py-4 rounded hover:bg-gray-200 transition-colors">
+            BUY NOW
+        </button>
+    </div>
+</div>
+    <div id="cartWindow" class="hidden fixed top-[100px] right-5 w-[350px] max-w-[calc(100vw-40px)] max-h-[70vh] overflow-y-auto bg-white text-black p-5 rounded-lg shadow-[0_5px_20px_rgba(0,0,0,0.4)] z-[2000] cartWindow">
+        <button id="closeCart" type="button" class="float-right cursor-pointer px-2.5 py-1.5 bg-transparent border-none text-lg">X</button>
+        
+        <h2 class="text-xl font-bold mb-4">Your Shopping Cart</h2>
+        
+        <!-- Products appear here -->
+        <div id="cartItems"></div>
+        
+        <!-- Total Price -->
+        <h3 class="mt-5 text-lg font-bold">
+            Total: $<span id="cartTotal">0</span>
+        </h3>
+        
+        <!-- Checkout Button -->
+        <button id="buyNow" type="button" class="w-full p-3 mt-4 bg-black text-white border-none rounded text-lg font-bold cursor-pointer hover:bg-gray-800 transition-colors">
+            BUY NOW
+        </button>
+    </div>
+
+    <!-- =========================
+         FOOTER SECTION
+    ========================== -->
+
+    <footer class="bg-[#0b0b0b] text-[#cccccc] px-6 md:px-12 pt-[60px] pb-5 border-t-[3px] border-[#222]">
+        <div class="flex justify-between flex-wrap gap-10 max-w-[1200px] mx-auto pb-10 border-b border-[#222]">
+            
+            <!-- Brand Column -->
+            <div class="flex-1 min-w-[220px]">
+                <h3 class="text-white text-2xl mb-4 tracking-wider">NITROGEN</h3>
+                <p class="text-sm leading-relaxed text-[#999]">
+                    Engineered for peak performance, speed, and zero bottlenecks. Build your ultimate rig with top-tier hardware components.
+                </p>
+            </div>
+
+            <!-- Products Column -->
+            <div class="flex-1 min-w-[220px]">
+                <h4 class="text-white text-lg mb-5 relative after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:w-[30px] after:h-[2px] after:bg-red-600">Products</h4>
+                <ul class="list-none p-0 m-0">
+                    <li class="mb-2.5"><a href="#CPU" class="footerLink text-[#aaa] no-underline text-sm transition-all duration-300 hover:text-white hover:pl-1.5 block" data-target="CPU">AMD Ryzen 9 CPU</a></li>
+                    <li class="mb-2.5"><a href="#GPU" class="footerLink text-[#aaa] no-underline text-sm transition-all duration-300 hover:text-white hover:pl-1.5 block" data-target="GPU">AMD Radeon GPU</a></li>
+                    <li class="mb-2.5"><a href="#RAM" class="footerLink text-[#aaa] no-underline text-sm transition-all duration-300 hover:text-white hover:pl-1.5 block" data-target="RAM">Corsair Vengeance RAM</a></li>
+                    <li class="mb-2.5"><a href="#MOTHERBOARD" class="footerLink text-[#aaa] no-underline text-sm transition-all duration-300 hover:text-white hover:pl-1.5 block" data-target="MOTHERBOARD">ASUS TUF Motherboard</a></li>
+                    <li class="mb-2.5"><a href="#PSU" class="footerLink text-[#aaa] no-underline text-sm transition-all duration-300 hover:text-white hover:pl-1.5 block" data-target="PSU">MSI Power Supply</a></li>
+                </ul>
+            </div>
+
+            <!-- Support Column -->
+            <div class="flex-1 min-w-[220px]">
+                <h4 class="text-white text-lg mb-5 relative after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:w-[30px] after:h-[2px] after:bg-red-600">Support & Help</h4>
+                <ul class="list-none p-0 m-0">
+                    <li class="mb-2.5"><a href="#" class="text-[#aaa] no-underline text-sm transition-all duration-300 hover:text-white hover:pl-1.5 block">Order Tracking</a></li>
+                    <li class="mb-2.5"><a href="#" class="text-[#aaa] no-underline text-sm transition-all duration-300 hover:text-white hover:pl-1.5 block">Warranty & Returns</a></li>
+                    <li class="mb-2.5"><a href="#" class="text-[#aaa] no-underline text-sm transition-all duration-300 hover:text-white hover:pl-1.5 block">Shipping Information</a></li>
+                    <li class="mb-2.5"><a href="#" class="text-[#aaa] no-underline text-sm transition-all duration-300 hover:text-white hover:pl-1.5 block">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter Column -->
+            <div class="flex-1 min-w-[220px]">
+                <h4 class="text-white text-lg mb-5 relative after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:w-[30px] after:h-[2px] after:bg-red-600">Newsletter</h4>
+                <p class="text-sm leading-relaxed text-[#999] mb-4">Subscribe for the latest hardware updates and exclusive deals.</p>
+                <div class="flex mt-4">
+                    <input type="email" placeholder="Your email" class="p-2.5 border-none rounded-l outline-none text-sm flex-1 bg-[#1a1a1a] text-white placeholder-gray-400">
+                    <button class="px-[18px] py-2.5 bg-red-600 text-white border-none rounded-r cursor-pointer font-bold transition-colors duration-300 hover:bg-[#ff3333]">Subscribe</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="text-center pt-5 text-[13px] text-[#666]">
+            &copy; 2024 NITROGEN. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Your existing JavaScript remains unchanged -->
+    <script src="script.js"></script>
+</body>
+
+</html>
